@@ -22,11 +22,11 @@ export class Shop {
           break;
 
         case "Backstage passes to a TAFKAL80ETC concert":
-          item = this.update_concert_item(item);
+          this.update_concert_item(item);
           break;
 
         case "Aged Brie":
-          item = this.update_aged_brie(item);
+          this.update_aged_brie(item);
           break;
 
         default:
@@ -38,7 +38,12 @@ export class Shop {
           }
       }
 
-      item.quality = Math.max(Math.min(item.quality, 50), 0);
+      if (item.name == "Sulfuras, Hand of Ragnaros") {
+        item.quality = 80;
+      }
+      else {
+        item.quality = Math.max(Math.min(item.quality, 50), 0);
+      }
     }
     return this.items;
   }
@@ -50,7 +55,6 @@ export class Shop {
     else {
       item.quality += 2;
     }
-    return item;
   }
 
   update_concert_item(item) {
@@ -66,6 +70,5 @@ export class Shop {
     else {
       item.quality = 0;
     }
-    return item;
   }
 }
