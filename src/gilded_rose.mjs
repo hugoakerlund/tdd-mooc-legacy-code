@@ -12,40 +12,42 @@ export class Shop {
   }
 
   updateQuality() {
-    for (var i = 0; i < this.items.length; i++) {
+    for (let item of this.items) {
 
-      if (this.items[i].name != "Aged Brie" && this.items[i].name != "Backstage passes to a TAFKAL80ETC concert" && this.items[i].quality > 0 && this.items[i].name != "Sulfuras, Hand of Ragnaros") {
-        this.items[i].quality--;
+      if (item.name == "Backstage passes to a TAFKAL80ETC concert") {
+        item = this.update_concert_item(item);
+      }
+
+      else if (item.name == "Aged Brie") {
+        item = this.update_aged_brie(item);
+      }
+
+      if (item.name != "Aged Brie" && item.name != "Backstage passes to a TAFKAL80ETC concert" && item.name != "Sulfuras, Hand of Ragnaros" && item.quality > 0 ) {
+        item.quality--;
       } 
 
-      else if (this.items[i].quality < 50) {
-        this.items[i].quality++;
-
-        if (this.items[i].name == "Backstage passes to a TAFKAL80ETC concert") {
-          this.items[i] = this.foo(this.items[i]);
-        }
+      else if (item.quality < 50) {
+        item.quality++;
       }
 
-      if (this.items[i].name != "Sulfuras, Hand of Ragnaros") {
-        this.items[i].sellIn = this.items[i].sellIn - 1;
+      if (item.name != "Sulfuras, Hand of Ragnaros") {
+        item.sellIn -= 1;
       }
 
-      if (this.items[i].sellIn < 0) {
-        if (this.items[i].name != "Aged Brie") {
-          if (this.items[i].name != "Backstage passes to a TAFKAL80ETC concert") {
-            if (this.items[i].quality > 0) {
-              if (this.items[i].name != "Sulfuras, Hand of Ragnaros") {
-                this.items[i].quality = this.items[i].quality - 1;
-              }
-            }
-          } else {
-            this.items[i].quality = this.items[i].quality - this.items[i].quality;
+
+      if (item.sellIn < 0) {
+
+        if (item.name != "Aged Brie") {
+
+          if (item.name != "Backstage passes to a TAFKAL80ETC concert" && item.name != "Sulfuras, Hand of Ragnaros" && item.quality > 0 ) { 
+            item.quality -= 1;
+          } 
+
+          else {
+            item.quality = 0;
           }
-        } else {
-          if (this.items[i].quality < 50) {
-            this.items[i].quality = this.items[i].quality + 1;
-          }
-        }
+
+        } 
       }
 
     }
@@ -53,7 +55,18 @@ export class Shop {
     return this.items;
   }
 
-  foo(item) {
+  update_aged_brie(item) {
+    if (item.sellIn < 0 && item.quality < 50) {
+      item.quality++;
+    }
+    return item;
+  }
+
+  update_sulfuras_hand_of_ragnaros(item) {
+
+  }
+
+  update_concert_item(item) {
     if (item.sellIn < 11 && item.quality < 50) {
       item.quality++;
     }
