@@ -120,16 +120,17 @@ describe("Gilded Rose", () => {
     });
   });
 
-  describe("conjured")
-    test.skip("conjured items degrade in quality twice as fast as normal items", () => {
-      const gildedRose = new Shop([new Item("conjured", 1, 10)]);
+  describe("conjured", () => {
+    test("conjured items degrade in quality twice as fast as normal items", () => {
+      const gildedRose = new Shop([new Item("Conjured", 1, 10)]);
       const items = gildedRose.updateQuality();
       expect(items[0].quality).to.equal(8);
     });
 
-    test.skip("conjured items degrade in quality four time as fast as normal items with negative sellIn", () => {
-      const gildedRose = new Shop([new Item("conjured", -1, 10)]);
+    test("conjured items degrade in quality four time as fast as normal items with negative sellIn", () => {
+      const gildedRose = new Shop([new Item("Conjured", -1, 10)]);
       const items = gildedRose.updateQuality();
       expect(items[0].quality).to.equal(6);
     });
+  });
 });

@@ -29,6 +29,10 @@ export class Shop {
           this.update_aged_brie(item);
           break;
 
+        case "Conjured":
+          this.update_conjured(item);
+          break;
+
         default:
           if (item.sellIn >= 0) {
             item.quality--;
@@ -48,15 +52,6 @@ export class Shop {
     return this.items;
   }
 
-  update_aged_brie(item) {
-    if (item.sellIn >= 0) {
-      item.quality++;
-    }
-    else {
-      item.quality += 2;
-    }
-  }
-
   update_concert_item(item) {
     if (item.sellIn >= 10) {
       item.quality++;
@@ -71,4 +66,24 @@ export class Shop {
       item.quality = 0;
     }
   }
+
+  update_aged_brie(item) {
+    if (item.sellIn >= 0) {
+      item.quality++;
+    }
+    else {
+      item.quality += 2;
+    }
+  }
+
+  update_conjured(item) {
+
+    if (item.sellIn >= 0) {
+      item.quality -= 2;
+    }
+    else {
+      item.quality -= 4;
+    }
+  }
 }
+
