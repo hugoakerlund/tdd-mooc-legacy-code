@@ -3,9 +3,40 @@ import { expect } from "chai";
 import { Item, Shop } from "../src/gilded_rose.mjs";
 
 describe("Gilded Rose", () => {
-  test("foo", () => {
-    const gildedRose = new Shop([new Item("foo", 0, 0)]);
+  
+  test("Item with quality > 0", () => {
+    const gildedRose = new Shop([new Item("Item with quality > 0", 10, 10)]);
     const items = gildedRose.updateQuality();
-    expect(items[0].name).to.equal("foo");
+
+    expect(items[0].name).to.equal("Item with quality > 0");
+    expect(items[0].sellIn).to.equal(9);
+    expect(items[0].quality).to.equal(9);
+  });
+
+  test("Item with name: \"Backstage passes to a TAFKAL80ETC concert\"", () => {
+    const gildedRose = new Shop([new Item("Backstage passes to a TAFKAL80ETC concert", 10, 10)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Backstage passes to a TAFKAL80ETC concert");
+    expect(items[0].sellIn).to.equal(9);
+    expect(items[0].quality).to.equal(12);
+  });
+
+  test("Item with name: \"Backstage passes to a TAFKAL80ETC concert\" and sellin < 0", () => {
+    const gildedRose = new Shop([new Item("Backstage passes to a TAFKAL80ETC concert", -1, 10)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Backstage passes to a TAFKAL80ETC concert");
+    expect(items[0].sellIn).to.equal(-2);
+    expect(items[0].quality).to.equal(0);
+  });
+
+  test("Item with sellin < 0", () => {
+    const gildedRose = new Shop([new Item("Item with sellin < 0", -1, 10)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Item with sellin < 0");
+    expect(items[0].sellIn).to.equal(-2);
+    expect(items[0].quality).to.equal(8);
   });
 });
