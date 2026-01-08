@@ -45,6 +45,12 @@ describe("Gilded Rose", () => {
       const items = gildedRose.updateQuality();
 
       expect(items[0].quality).to.equal(8);
+    });
+
+    test("When sellIn == 0, quality decreases by 1", () => {
+      const gildedRose = new Shop([new Item("default", 1, 10)]);
+      const items = gildedRose.updateQuality();
+      expect(items[0].quality).to.equal(9);
 
     });
   });
@@ -72,6 +78,14 @@ describe("Gilded Rose", () => {
       const items = gildedRose.updateQuality();
 
       expect(items[0].sellIn).to.equal(2);
+      expect(items[0].quality).to.equal(13);
+    });
+
+    test("quality increases by three when sellin == 0", () => {
+      const gildedRose = new Shop([new Item("Backstage passes to a TAFKAL80ETC concert", 1, 10)]);
+      const items = gildedRose.updateQuality();
+
+      expect(items[0].sellIn).to.equal(0);
       expect(items[0].quality).to.equal(13);
     });
 
@@ -105,7 +119,7 @@ describe("Gilded Rose", () => {
   });
 
   describe("Sulfuras, Hand of Ragnaros", () => {
-    test("SellIn does not decrease", () => {
+    test("sellIn does not decrease", () => {
       const gildedRose = new Shop([new Item("Sulfuras, Hand of Ragnaros", 1, 10)]);
       const items = gildedRose.updateQuality();
       expect(items[0].sellIn).to.equal(1);
@@ -113,9 +127,10 @@ describe("Gilded Rose", () => {
     });
 
     test("quality does not decrease and is always 80", () => {
-      const gildedRose = new Shop([new Item("Sulfuras, Hand of Ragnaros", 1, 80)]);
+      const gildedRose = new Shop([new Item("Sulfuras, Hand of Ragnaros", 1, 80), new Item("Sulfuras, Hand of Ragnaros", 5, 10)]);
       const items = gildedRose.updateQuality();
       expect(items[0].quality).to.equal(80);
+      expect(items[1].quality).to.equal(80);
 
     });
   });
