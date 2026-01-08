@@ -28,13 +28,29 @@ describe("Gilded Rose", () => {
       expect(items[0].quality).to.equal(9);
     });
 
-    test("Item with quality > 50", () => {
-      const gildedRose = new Shop([new Item("Item with quality > 50", 10, 51)]);
+    test("Quality maximum is 50", () => {
+      const gildedRose = new Shop([new Item("default", 10, 51)]);
       const items = gildedRose.updateQuality();
 
-      expect(items[0].name).to.equal("Item with quality > 50");
-      expect(items[0].sellIn).to.equal(9);
+      expect(items[0].name).to.equal("default");
       expect(items[0].quality).to.equal(50);
+    });
+
+    test("Quality is always non-negative", () => {
+      const gildedRose = new Shop([new Item("default", 10, -2)]);
+      const items = gildedRose.updateQuality();
+
+      expect(items[0].name).to.equal("default");
+      expect(items[0].quality).to.equal(0);
+    });
+
+    test("When sellIn < 0, quality decreases by 2", () => {
+      const gildedRose = new Shop([new Item("default", -2, 10)]);
+      const items = gildedRose.updateQuality();
+
+      expect(items[0].name).to.equal("default");
+      expect(items[0].quality).to.equal(8);
+
     });
 
   });
@@ -81,7 +97,7 @@ describe("Gilded Rose", () => {
 
     expect(items[0].name).to.equal("Aged Brie");
     expect(items[0].sellIn).to.equal(-2);
-    expect(items[0].quality).to.equal(51);
+    expect(items[0].quality).to.equal(50);
   });
 
 });
