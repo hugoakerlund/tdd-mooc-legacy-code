@@ -4,6 +4,15 @@ import { Item, Shop } from "../src/gilded_rose.mjs";
 
 describe("Gilded Rose", () => {
   
+  test("Item with quality 0 and sellin 0", () => {
+    const gildedRose = new Shop([new Item("Item with quality 0 and sellin 0", 0, 0)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Item with quality 0 and sellin 0");
+    expect(items[0].sellIn).to.equal(-1);
+    expect(items[0].quality).to.equal(0);
+  });
+
   test("Item with quality > 0", () => {
     const gildedRose = new Shop([new Item("Item with quality > 0", 10, 10)]);
     const items = gildedRose.updateQuality();
@@ -11,6 +20,15 @@ describe("Gilded Rose", () => {
     expect(items[0].name).to.equal("Item with quality > 0");
     expect(items[0].sellIn).to.equal(9);
     expect(items[0].quality).to.equal(9);
+  });
+
+  test("Item with quality > 50", () => {
+    const gildedRose = new Shop([new Item("Item with quality > 50", 10, 51)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Item with quality > 50");
+    expect(items[0].sellIn).to.equal(9);
+    expect(items[0].quality).to.equal(50);
   });
 
   test("Item with name: \"Backstage passes to a TAFKAL80ETC concert\"", () => {
@@ -39,4 +57,14 @@ describe("Gilded Rose", () => {
     expect(items[0].sellIn).to.equal(-2);
     expect(items[0].quality).to.equal(8);
   });
+
+  test("Item with name: \"Aged Brie\" and sellin < 0", () => {
+    const gildedRose = new Shop([new Item("Aged Brie", -1, 10)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Aged Brie");
+    expect(items[0].sellIn).to.equal(-2);
+    expect(items[0].quality).to.equal(12);
+  });
+
 });
