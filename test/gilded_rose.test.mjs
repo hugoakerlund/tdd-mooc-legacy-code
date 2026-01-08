@@ -67,4 +67,13 @@ describe("Gilded Rose", () => {
     expect(items[0].quality).to.equal(12);
   });
 
+  test("Item with name: \"Aged Brie\" and sellin < 0 and quality > 50", () => {
+    const gildedRose = new Shop([new Item("Aged Brie", -1, 51)]);
+    const items = gildedRose.updateQuality();
+
+    expect(items[0].name).to.equal("Aged Brie");
+    expect(items[0].sellIn).to.equal(-2);
+    expect(items[0].quality).to.equal(51);
+  });
+
 });

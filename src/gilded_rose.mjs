@@ -14,15 +14,23 @@ export class Shop {
   updateQuality() {
     for (let item of this.items) {
 
+      item.sellIn--;
+
       if (item.name == "Backstage passes to a TAFKAL80ETC concert") {
         item = this.update_concert_item(item);
+        continue;
       }
 
       else if (item.name == "Aged Brie") {
         item = this.update_aged_brie(item);
+        continue;
       }
 
-      if (item.name != "Aged Brie" && item.name != "Backstage passes to a TAFKAL80ETC concert" && item.name != "Sulfuras, Hand of Ragnaros" && item.quality > 0 ) {
+      else if (item.name == "Sulfuras, Hand of Ragnaros") {
+        continue;
+      }
+
+      if (item.quality > 0 ) {
         item.quality--;
       } 
 
@@ -30,28 +38,10 @@ export class Shop {
         item.quality++;
       }
 
-      if (item.name != "Sulfuras, Hand of Ragnaros") {
-        item.sellIn -= 1;
+      if (item.sellIn < 0 && item.quality > 0 ) {
+            item.quality--;
       }
-
-
-      if (item.sellIn < 0) {
-
-        if (item.name != "Aged Brie") {
-
-          if (item.name != "Backstage passes to a TAFKAL80ETC concert" && item.name != "Sulfuras, Hand of Ragnaros" && item.quality > 0 ) { 
-            item.quality -= 1;
-          } 
-
-          else {
-            item.quality = 0;
-          }
-
-        } 
-      }
-
     }
-
     return this.items;
   }
 
@@ -59,18 +49,22 @@ export class Shop {
     if (item.sellIn < 0 && item.quality < 50) {
       item.quality++;
     }
+    if (item.quality < 50) {
+      item.quality++;
+    }
     return item;
-  }
-
-  update_sulfuras_hand_of_ragnaros(item) {
-
   }
 
   update_concert_item(item) {
     if (item.sellIn < 11 && item.quality < 50) {
       item.quality++;
     }
+    if (item.quality < 50) {
+        item.quality++;
+    }
+    if (item.sellIn < 0) {
+      item.quality = 0;
+    }
     return item;
   }
-
 }
