@@ -22,15 +22,15 @@ export class Shop {
           break;
 
         case "Backstage passes to a TAFKAL80ETC concert":
-          this.update_concert_item(item);
+          this.updateConcertItem(item);
           break;
 
         case "Aged Brie":
-          this.update_aged_brie(item);
+          this.updateAgedBrie(item);
           break;
 
         case "Conjured":
-          this.update_conjured(item);
+          this.updateConjured(item);
           break;
 
         default:
@@ -46,13 +46,14 @@ export class Shop {
         item.quality = 80;
       }
       else {
-        item.quality = Math.max(Math.min(item.quality, 50), 0);
+        const atMost50 = Math.min(item.quality, 50);
+        item.quality = Math.max(atMost50, 0);
       }
     }
     return this.items;
   }
 
-  update_concert_item(item) {
+  updateConcertItem(item) {
     if (item.sellIn >= 10) {
       item.quality++;
     }
@@ -67,7 +68,7 @@ export class Shop {
     }
   }
 
-  update_aged_brie(item) {
+  updateAgedBrie(item) {
     if (item.sellIn >= 0) {
       item.quality++;
     }
@@ -76,8 +77,7 @@ export class Shop {
     }
   }
 
-  update_conjured(item) {
-
+  updateConjured(item) {
     if (item.sellIn >= 0) {
       item.quality -= 2;
     }
@@ -86,4 +86,3 @@ export class Shop {
     }
   }
 }
-
